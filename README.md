@@ -19,6 +19,7 @@
 |---|---|
 | 体験ページの一覧 | [ブラウザで開く](https://usa-tks.github.io/cyber-agent-course/image-speech-demos/) |
 | スライド | [ブラウザで開く](https://usa-tks.github.io/cyber-agent-course/image-speech-demos/slides.html)（← → で移動、右上の ☰ で一覧。体験の回のスライドでは、その中で体験ページが動く） |
+| 体験0 どれがりんご？ | [ブラウザで開く](https://usa-tks.github.io/cyber-agent-course/image-speech-demos/0_apple_quiz.html) |
 | 体験1 画像とピクセル・画像分類 | [ブラウザで開く](https://usa-tks.github.io/cyber-agent-course/image-speech-demos/1_image_classification.html) |
 | 体験2 手と体の検出 | [ブラウザで開く](https://usa-tks.github.io/cyber-agent-course/image-speech-demos/2_hand_body_detection.html) |
 | 体験3 AIで写真を読み取る | [ブラウザで開く](https://usa-tks.github.io/cyber-agent-course/image-speech-demos/3_read_image.html) |

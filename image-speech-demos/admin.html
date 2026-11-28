@@ -67,7 +67,7 @@ const fmt = (iso) => { const d = new Date(iso); return `${d.getMonth() + 1}/${d.
 let current = null;
 
 // 体験ページの公開：公開前の体験は、一覧・体験ページ・スライドで「間もなく公開！」になる
-const DEMO_NAMES = { 1: '体験1 画像とピクセル・画像分類', 2: '体験2 手と体の検出', 3: '体験3 AIで写真を読み取る', 4: '体験4 音の波形とスペクトログラム', 5: '体験5 文字起こしの実験' };
+const DEMO_NAMES = { 0: '体験0 どれがりんご？', 1: '体験1 画像とピクセル・画像分類', 2: '体験2 手と体の検出', 3: '体験3 AIで写真を読み取る', 4: '体験4 音の波形とスペクトログラム', 5: '体験5 文字起こしの実験' };
 let published = [];
 function showPublished() {
     $('pubList').innerHTML = '';

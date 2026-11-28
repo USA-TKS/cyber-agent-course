@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>どれがりんご？</title>
+<script src="publish.js" data-demo="0"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #ffffff; --ink: #1e1e1e; --muted: #555555; --dim: #9a9a9a;
+    --accent: #f57c00; --accent-strong: #d35400; --accent-soft: #fff5e8; --hl: #ffe76a;
+    --line: #e9e9e6; --panel: #f6f6f3; --radius: 18px;
+    --r: #c0392b; --g: #1e8449; --b: #1f5fbf;
+    --font: 'Zen Maru Gothic', sans-serif; --mono: 'JetBrains Mono', 'Zen Maru Gothic', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-weight: 500; font-size: 16px; line-height: 1.5; }
+header { display: flex; align-items: center; gap: 18px; padding: 14px 24px; border-bottom: 2px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 24px; font-weight: 900; background: linear-gradient(transparent 60%, var(--hl) 60%, var(--hl) 92%, transparent 92%); padding: 0 4px; }
+header .tag { padding: 4px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 900; }
+header a.back { margin-left: auto; padding: 4px 14px; border-radius: 999px; border: 2px solid var(--ink); color: var(--ink); font-size: 14px; font-weight: 900; text-decoration: none; }
+main { display: grid; grid-template-columns: minmax(280px, 320px) minmax(360px, 1fr) minmax(300px, 380px); gap: 20px; padding: 12px 24px 10px; align-items: start; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+section.panel { background: var(--panel); border-radius: var(--radius); padding: 14px 18px; }
+section.panel + section.panel { margin-top: 14px; }
+h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+h2 .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 15px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font-family: var(--font); font-size: 15px; font-weight: 900; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+button.on { background: var(--ink); color: #fff; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.seg3 button { border: 0; border-radius: 0; padding: 8px 0; font-family: var(--mono); font-size: 18px; }
+.seg3 button.on { background: var(--ink); color: #fff; }
+.lead { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.lead b { color: var(--ink); }
+.lead .r { color: var(--r); font-weight: 900; } .lead .g { color: var(--g); font-weight: 900; } .lead .b { color: var(--b); font-weight: 900; }
+.hints { display: grid; gap: 8px; }
+.hints button { text-align: left; }
+.marks { display: grid; gap: 6px; margin-top: 10px; }
+.marks:empty { display: none; }
+.marks div { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: #fff; font-family: var(--mono); font-size: 15px; font-weight: 700; }
+.marks .mk { position: static; }
+.answer .btns button { flex: 1; font-family: var(--mono); font-size: 17px; padding: 8px 0; }
+.result { margin-top: 10px; font-size: 15px; font-weight: 700; }
+.result:empty { display: none; }
+.result b.ok { color: #1e8e3e; font-size: 20px; } .result b.ng { color: #c0392b; font-size: 20px; }
+
+/* 真ん中：数字の絵 */
+.stage { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: var(--radius); padding: 14px; }
+.stage .cap { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-weight: 900; font-size: 17px; }
+.stage .cap span { font-size: 14px; color: var(--muted); font-weight: 700; }
+.gridwrap { width: min(100%, calc(100vh - 150px)); min-width: 300px; margin: 0 auto; }
+.grid { container-type: inline-size; display: grid; grid-template-columns: repeat(16, 1fr); aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fff; }
+.grid .c { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; border-right: 1px solid #e2e2de; border-bottom: 1px solid #e2e2de; font-family: var(--mono); font-weight: 700; font-size: calc(100cqw / 16 * .27); line-height: 1.08; font-variant-ligatures: none; cursor: crosshair; }
+.grid .c span { display: block; }
+.grid .c .r { color: var(--r); } .grid .c .g { color: var(--g); } .grid .c .b { color: var(--b); }
+.grid.faint .c .z { opacity: .2; }
+.grid .c:hover { outline: 3px solid var(--ink); outline-offset: -2px; z-index: 2; }
+.grid.color .c { background: var(--c); border-color: rgba(0, 0, 0, .08); }
+.grid.color .c span { visibility: hidden; }
+.mk { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--font); font-size: 14px; font-weight: 900; }
+.grid .c .mk { position: absolute; right: -6px; top: -6px; z-index: 3; }
+.grid .c.mark { outline: 3px solid var(--accent); outline-offset: -2px; z-index: 2; background: var(--accent-soft); }
+.grid.color .c.mark { background: var(--c); }
+
+/* 右：マスの数字と答え合わせ */
+.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-family: var(--mono); font-weight: 700; }
+.readout div { padding: 8px 0; border-radius: 10px; background: #fff; text-align: center; }
+.readout small { display: block; font-family: var(--font); font-size: 13px; font-weight: 900; }
+.readout b { font-size: 30px; line-height: 1.2; }
+.readout .r { color: var(--r); } .readout .g { color: var(--g); } .readout .b { color: var(--b); }
+.readnote { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.why { display: grid; gap: 8px; }
+.why .item { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 12px; background: #fff; border: 2px solid transparent; }
+.why .item.ok { border-color: var(--accent); background: var(--accent-soft); }
+.why canvas { width: 64px; height: 64px; image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--line); }
+.why h3 { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+.why h3 .lab { font-family: var(--mono); color: var(--muted); }
+.why h3 .ok { padding: 1px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 13px; }
+.why p { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.why p b { color: var(--ink); }
+.wait { padding: 14px; border-radius: 12px; background: #fff; color: var(--dim); font-weight: 700; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+    <span class="tag">体験0</span>
+    <h1>どれがりんご？</h1>
+    <a class="back" href="./">← 戻る</a>
+</header>
+<main>
+    <div>
+        <section class="panel">
+            <h2><span class="n">1</span>数字の絵を見る</h2>
+            <div class="seg3" id="pick"><button data-k="A" class="on">A</button><button data-k="B">B</button><button data-k="C">C</button></div>
+            <p class="lead">1マスの数字は、上から <span class="r">赤</span>・<span class="g">緑</span>・<span class="b">青</span> の光の強さ（0〜255）</p>
+        </section>
+        <section class="panel">
+            <h2><span class="n">2</span>ヒント</h2>
+            <div class="hints">
+                <button id="h1">ヒント1　①②のマスを調べる</button>
+                <button id="h2">ヒント2　0 をうすくする</button>
+            </div>
+            <div class="marks" id="marks"></div>
+        </section>
+        <section class="panel answer">
+            <h2><span class="n">3</span>答える</h2>
+            <div class="btns" id="ans"><button data-k="A">A</button><button data-k="B">B</button><button data-k="C">C</button></div>
+            <p class="result" id="result"></p>
+        </section>
+    </div>
+
+    <div class="stage">
+        <div class="cap"><span id="capL" style="font-size:17px; color:var(--ink); font-weight:900;">A の数字</span><span>16 × 16 マス</span></div>
+        <div class="gridwrap"><div class="grid" id="grid"></div></div>
+    </div>
+
+    <div>
+        <section class="panel">
+            <h2><span class="n">4</span>マスの数字</h2>
+            <div class="readout"><div class="r"><small>赤</small><b id="vr">—</b></div><div class="g"><small>緑</small><b id="vg">—</b></div><div class="b"><small>青</small><b id="vb">—</b></div></div>
+            <p class="readnote">数字の絵の上にマウスを乗せると、そのマスの数字が大きく出ます</p>
+        </section>
+        <section class="panel">
+            <h2><span class="n">5</span>答え合わせ</h2>
+            <div class="why" id="why"><div class="wait">答えると、ここに色が出ます</div></div>
+        </section>
+    </div>
+</main>
+<script>
+// 3つの数字の絵（16×16 マス、1マスは 赤・緑・青）。①② はヒント1 で調べるマス
+const PICS = {"A":{"cells":[[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[0,200,0],[0,200,0],[0,200,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[100,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[100,100,0],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,100,0],[255,100,0],[255,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255]],"marks":[{"row":8,"col":5,"rgb":[255,100,0]},{"row":1,"col":11,"rgb":[0,200,0]}]},"B":{"cells":[[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[0,200,0],[0,200,0],[0,200,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[100,100,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,255,255],[100,100,0],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[200,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[200,0,0],[200,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[200,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[200,0,0],[200,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255]],"marks":[{"row":8,"col":5,"rgb":[255,0,0]},{"row":3,"col":7,"rgb":[100,100,0]}]},"C":{"cells":[[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[0,200,0],[0,200,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[0,200,0],[0,200,0],[255,0,0],[255,0,0],[0,200,0],[0,200,0],[0,200,0],[0,200,0],[255,0,0],[255,0,0],[0,200,0],[0,200,0],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[0,200,0],[0,200,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,255,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,255,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[255,0,0],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,0,0],[200,0,0],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255],[255,255,255]],"marks":[{"row":6,"col":4,"rgb":[255,0,0]},{"row":8,"col":8,"rgb":[255,255,0]}]}};
+const ANSWER = 'B';
+const INFO = {
+    A: { name: 'かき', why: '形は同じ。でも <b>緑が100</b> で、だいだい色' },
+    B: { name: 'りんご', why: '<b>赤</b> と <b>茶のじく</b>、りんごの形' },
+    C: { name: 'いちご', why: '赤は同じ。でも <b>黄のつぶ</b> と、下がとがった形' },
+};
+const $ = (id) => document.getElementById(id);
+let cur = 'A', answered = null;
+
+function draw() {
+    const g = $('grid'), p = PICS[cur];
+    g.replaceChildren();
+    const mk = {};
+    if ($('h1').classList.contains('on')) p.marks.forEach((m, i) => { mk[m.row * 16 + m.col] = '①②'[i]; });
+    p.cells.forEach(([r, gr, b], i) => {
+        const c = document.createElement('div');
+        c.className = 'c' + (mk[i] ? ' mark' : '');
+        c.style.setProperty('--c', `rgb(${r},${gr},${b})`);
+        c.innerHTML = [['r', r], ['g', gr], ['b', b]].map(([k, v]) => `<span class="${k}${v === 0 ? ' z' : ''}">${v}</span>`).join('')
+            + (mk[i] ? `<i class="mk">${mk[i]}</i>` : '');
+        c.onmouseenter = () => { $('vr').textContent = r; $('vg').textContent = gr; $('vb').textContent = b; };
+        g.appendChild(c);
+    });
+    g.classList.toggle('faint', $('h2').classList.contains('on'));
+    g.classList.toggle('color', !!answered);
+    $('capL').textContent = answered ? `${cur}：${INFO[cur].name}` : `${cur} の数字`;
+    $('marks').innerHTML = $('h1').classList.contains('on')
+        ? p.marks.map((m, i) => `<div><i class="mk">${'①②'[i]}</i><span style="color:var(--r)">赤 ${m.rgb[0]}</span><span style="color:var(--g)">緑 ${m.rgb[1]}</span><span style="color:var(--b)">青 ${m.rgb[2]}</span></div>`).join('')
+        : '';
+}
+
+function pickBtns() { [...$('pick').children].forEach((b) => b.classList.toggle('on', b.dataset.k === cur)); }
+[...$('pick').children].forEach((b) => (b.onclick = () => { cur = b.dataset.k; pickBtns(); draw(); }));
+['h1', 'h2'].forEach((id) => ($(id).onclick = () => { $(id).classList.toggle('on'); draw(); }));
+$('grid').onmouseleave = () => { $('vr').textContent = $('vg').textContent = $('vb').textContent = '—'; };
+
+function thumb(k) {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 16;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(16, 16);
+    PICS[k].cells.forEach(([r, g, b], i) => { img.data.set([r, g, b, 255], i * 4); });
+    ctx.putImageData(img, 0, 0);
+    return cv;
+}
+
+[...$('ans').children].forEach((b) => (b.onclick = () => {
+    answered = b.dataset.k;
+    [...$('ans').children].forEach((x) => x.classList.toggle('primary', x === b));
+    $('result').innerHTML = answered === ANSWER
+        ? `<b class="ok">○ 正解！</b>　${ANSWER} がりんご`
+        : `<b class="ng">× ざんねん</b>　${answered} は${INFO[answered].name}。りんごは ${ANSWER}`;
+    $('why').replaceChildren(...['A', 'B', 'C'].map((k) => {
+        const d = document.createElement('div');
+        d.className = 'item' + (k === ANSWER ? ' ok' : '');
+        d.appendChild(thumb(k));
+        const t = document.createElement('div');
+        t.innerHTML = `<h3><span class="lab">${k}</span>${INFO[k].name}${k === ANSWER ? '<span class="ok">正解</span>' : ''}</h3><p>${INFO[k].why}</p>`;
+        d.appendChild(t);
+        return d;
+    }));
+    draw();
+}));
+
+draw();
+</script>
+</body>
+</html>

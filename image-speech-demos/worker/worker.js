@@ -125,7 +125,7 @@ async function saveSettings(req, env, cors, fail) {
 }
 
 // 公開している体験ページの番号。まだ決めていなければ、体験1 だけを公開する
-const DEMOS = [1, 2, 3, 4, 5];
+const DEMOS = [0, 1, 2, 3, 4, 5];
 async function loadPublished(env) {
     const v = env.SETTINGS ? await env.SETTINGS.get('published', 'json') : null;
     return Array.isArray(v) ? v.filter((n) => DEMOS.includes(n)) : [1];

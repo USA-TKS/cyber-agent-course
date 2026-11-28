@@ -37,8 +37,8 @@ async function gateSlides() {
 
 // 体験ページ：<script src="publish.js" data-demo="番号"> で読み込むと、公開前なら「間もなく公開！」を全面に出す
 (() => {
-    const me = document.currentScript, id = me && +me.dataset.demo;
-    if (!id || isAdminViewer()) return;
+    const me = document.currentScript, id = me && me.dataset.demo !== undefined ? +me.dataset.demo : NaN;
+    if (Number.isNaN(id) || isAdminViewer()) return;
     const root = document.documentElement;
     root.style.visibility = 'hidden';   // 調べ終わるまで、中身を出さない
     fetchPublished().then((list) => {
