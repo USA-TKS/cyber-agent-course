@@ -1940,10 +1940,68 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         </div>
         <div class="demo-frame" data-src="4_read_image.html" data-title="体験4 LLMで写真を読み取る">このスライドを開くと、ここで体験4が動きます</div>
     </section>
+    <section class="slide" data-group="4" aria-label="ローカルとAPIの違い">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>作品で使うには</span>
+            <h2 class="title reveal" style="--d:1">ローカルとAPIの違い</h2>
+            <p class="lead reveal" style="--d:2"><strong>ローカル</strong> ＝ パソコンの中だけで動く。<strong>API</strong> ＝ ネットの先の AI に送って答えをもらう</p>
+        </div>
+        <table class="tbl lx-tbl reveal" style="--d:3; left:100px; top:320px; width:1720px;">
+            <thead><tr><th style="width:300px;"></th><th>ローカル（体験0・1・2）</th><th>API（体験3・4）</th></tr></thead>
+            <tbody>
+                <tr><td><b>どこで動く</b></td><td>自分のパソコンの中</td><td>インターネットの先のサーバ</td></tr>
+                <tr><td><b>インターネット</b></td><td>なくても動く</td><td>いる</td></tr>
+                <tr><td><b>速さ</b></td><td>1秒に何十回も</td><td>1回に数秒</td></tr>
+                <tr><td><b>写真や書いた文</b></td><td>外に出ない</td><td>OpenAI に送る</td></tr>
+                <tr><td><b>お金</b></td><td>かからない</td><td>使うたびにかかる</td></tr>
+                <tr class="on"><td><b>得意なこと</b></td><td>決まったことを、速く何度も</td><td>自由な質問に答える・文章を作る</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="slide sx lx" data-group="4" aria-label="どっちで作る？">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>作品で使うには</span>
+            <h2 class="title reveal" style="--d:1">どっちで作る？<span class="try">クイズ</span></h2>
+            <p class="lead reveal" style="--d:2">作品のアイデアごとに、<strong>ローカル</strong> か <strong>API</strong> かを予想しよう</p>
+        </div>
+        <div class="sx-btns reveal" style="--d:3"><button class="sx-btn" data-sx="ans">答えを見る</button></div>
+        <div class="lx-ideas reveal" style="--d:3; left:100px; top:320px; width:1720px;">
+            <div class="lx-idea"><h4>じゃんけんゲーム</h4><p>カメラに出した手で勝ち負け</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験2</div></div>
+            <div class="lx-idea api"><h4>冷蔵庫の写真から料理</h4><p>写っている食材で作れる料理を出す</p><div class="lx-a"><span class="lx-tag api">API</span>体験4</div></div>
+            <div class="lx-idea"><h4>身の回りの物の図鑑</h4><p>カメラに映した物の名前を出す</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験1</div></div>
+            <div class="lx-idea api"><h4>プリントをメモにする</h4><p>写したプリントの文字を読んで、要点をまとめる</p><div class="lx-a"><span class="lx-tag api">API</span>体験4</div></div>
+            <div class="lx-idea"><h4>スクワットを数える</h4><p>体の点の高さで回数を数える</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験2</div></div>
+            <div class="lx-idea api"><h4>悩みを聞く話し相手</h4><p>どんな話にも、自分の言葉で答える</p><div class="lx-a"><span class="lx-tag api">API</span>体験3</div></div>
+        </div>
+    </section>
+    <section class="slide sx" data-group="4" aria-label="作品で使うには">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>作品で使うには</span>
+            <h2 class="title reveal" style="--d:1">作品で使うには</h2>
+            <p class="lead reveal" style="--d:2">例：<strong>ピースしたら撮って</strong>、写っている物を <strong>説明する</strong> カメラ</p>
+        </div>
+        <div class="dg full">
+            <svg class="wires" width="1920" height="1080" viewBox="0 0 1920 1080">
+                <path class="wire draw" style="--d:4" pathLength="1" d="M520 425 H600"/><path class="head" style="--d:4" d="M610 425 l-14 -8 v16 z"/>
+                <path class="wire on draw" style="--d:5" pathLength="1" d="M1030 425 H1110"/><path class="head on" style="--d:5" d="M1120 425 l-14 -8 v16 z"/>
+                <path class="wire on draw" style="--d:6" pathLength="1" d="M1540 425 H1620"/><path class="head on" style="--d:6" d="M1630 425 l-14 -8 v16 z"/>
+            </svg>
+            <div class="node reveal" style="--d:3; left:100px; top:320px; width:420px; height:210px;"><span class="lx-tag" style="font-size:26px;">ローカル</span><h4 style="margin-top:14px; font-size:36px;">手の検出</h4><p style="font-size:30px;">ピースを見つけて撮る</p></div>
+            <div class="node on reveal" style="--d:4; left:610px; top:320px; width:420px; height:210px;"><span class="lx-tag api" style="font-size:26px;">API</span><h4 style="margin-top:14px; font-size:36px;">LLM に写真を送る</h4><p style="font-size:30px;">写っている物を説明</p></div>
+            <div class="node on reveal" style="--d:5; left:1120px; top:320px; width:420px; height:210px;"><span class="lx-tag api" style="font-size:26px;">API</span><h4 style="margin-top:14px; font-size:36px;">答えの文章</h4><p style="font-size:30px;">「消しゴムが3個」</p></div>
+            <div class="node mid reveal" style="--d:6; left:1630px; top:320px; width:190px; height:210px;"><h4 style="font-size:36px;">画面</h4></div>
+        </div>
+        <p class="reveal" style="--d:7; position:absolute; left:100px; top:600px; font-size:36px; font-weight:900;">API を使う作品で気をつけること</p>
+        <div class="lx-cares reveal" style="--d:7; left:100px; top:670px; width:1720px;">
+            <div class="card"><h4>APIキーは作品に書かない</h4><p>作品を見た人に、自分のキーで使われてしまう</p></div>
+            <div class="card"><h4>写真や文は外に送られる</h4><p>顔・名前・住所は送らない</p></div>
+            <div class="card"><h4>使うたびにお金がかかる</h4><p>ボタンを押したときだけ送る作りにする</p></div>
+        </div>
+    </section>
 
     <section class="slide" data-group="5" aria-label="音の波形とサンプリング">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">音の波形とサンプリング</h2>
             <p class="lead reveal" style="--d:2">1秒に何回測るか＝<strong>サンプリングレート</strong>。回数が少ないと、<strong>高い音</strong> が記録できない</p>
         </div>
@@ -1959,7 +2017,7 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
 
     <section class="slide" data-group="5" aria-label="スペクトログラム">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">スペクトログラム</h2>
             <p class="lead reveal" style="--d:2">音を <strong>画像</strong> にしたもの。横＝時間、たて＝高さ、濃さ＝強さ</p>
         </div>
@@ -1972,7 +2030,7 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
 
     <section class="slide" data-group="5" aria-label="音を見てみよう">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">音を見てみよう<span class="try">やってみよう</span></h2>
             <p class="lead reveal" style="--d:2"><strong>体験5</strong> で試す</p>
         </div>
@@ -1993,7 +2051,7 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
 
     <section class="slide" data-group="6" aria-label="声を文字にするAI">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">声を文字にするAI</h2>
             <p class="lead reveal" style="--d:2">録音を送ると、<strong>文字</strong> になる。<strong>ヒント</strong> も足せる</p>
         </div>
@@ -2022,7 +2080,7 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
 
     <section class="slide" data-group="6" aria-label="文字起こしの実験">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">文字起こしの実験<span class="try">やってみよう</span></h2>
             <p class="lead reveal" style="--d:2"><strong>体験6</strong>：<strong>変える条件は1つずつ</strong></p>
         </div>
@@ -2055,64 +2113,6 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
             <h2 class="title reveal" style="--d:0"><span class="tag">体験6</span>文字起こしの実験</h2>
         </div>
         <div class="demo-frame" data-src="6_transcription.html" data-title="体験6 文字起こしの実験">このスライドを開くと、ここで体験6が動きます</div>
-    </section>
-    <section class="slide" data-group="6" aria-label="ローカルとAPIの違い">
-        <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>作品で使うには</span>
-            <h2 class="title reveal" style="--d:1">ローカルとAPIの違い</h2>
-            <p class="lead reveal" style="--d:2"><strong>ローカル</strong> ＝ パソコンの中だけで動く。<strong>API</strong> ＝ ネットの先の AI に送って答えをもらう</p>
-        </div>
-        <table class="tbl lx-tbl reveal" style="--d:3; left:100px; top:320px; width:1720px;">
-            <thead><tr><th style="width:300px;"></th><th>ローカル（体験0・1・2・5）</th><th>API（体験3・4・6）</th></tr></thead>
-            <tbody>
-                <tr><td><b>どこで動く</b></td><td>自分のパソコンの中</td><td>インターネットの先のサーバ</td></tr>
-                <tr><td><b>インターネット</b></td><td>なくても動く</td><td>いる</td></tr>
-                <tr><td><b>速さ</b></td><td>1秒に何十回も</td><td>1回に数秒</td></tr>
-                <tr><td><b>写真や声</b></td><td>外に出ない</td><td>OpenAI に送る</td></tr>
-                <tr><td><b>お金</b></td><td>かからない</td><td>使うたびにかかる</td></tr>
-                <tr class="on"><td><b>得意なこと</b></td><td>決まったことを、速く何度も</td><td>自由な質問に答える・文章を作る</td></tr>
-            </tbody>
-        </table>
-    </section>
-    <section class="slide sx lx" data-group="6" aria-label="どっちで作る？">
-        <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>作品で使うには</span>
-            <h2 class="title reveal" style="--d:1">どっちで作る？<span class="try">クイズ</span></h2>
-            <p class="lead reveal" style="--d:2">作品のアイデアごとに、<strong>ローカル</strong> か <strong>API</strong> かを予想しよう</p>
-        </div>
-        <div class="sx-btns reveal" style="--d:3"><button class="sx-btn" data-sx="ans">答えを見る</button></div>
-        <div class="lx-ideas reveal" style="--d:3; left:100px; top:320px; width:1720px;">
-            <div class="lx-idea"><h4>じゃんけんゲーム</h4><p>カメラに出した手で勝ち負け</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験2</div></div>
-            <div class="lx-idea api"><h4>冷蔵庫の写真から料理</h4><p>写っている食材で作れる料理を出す</p><div class="lx-a"><span class="lx-tag api">API</span>体験4</div></div>
-            <div class="lx-idea"><h4>拍手でライトがつく</h4><p>大きな音がしたら画面が光る</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験5</div></div>
-            <div class="lx-idea api"><h4>英語の音読チェック</h4><p>読んだ声を文字にして、教科書とくらべる</p><div class="lx-a"><span class="lx-tag api">API</span>体験6</div></div>
-            <div class="lx-idea"><h4>スクワットを数える</h4><p>体の点の高さで回数を数える</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験2</div></div>
-            <div class="lx-idea api"><h4>悩みを聞く話し相手</h4><p>どんな話にも、自分の言葉で答える</p><div class="lx-a"><span class="lx-tag api">API</span>体験3</div></div>
-        </div>
-    </section>
-    <section class="slide sx" data-group="6" aria-label="作品で使うには">
-        <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>作品で使うには</span>
-            <h2 class="title reveal" style="--d:1">作品で使うには</h2>
-            <p class="lead reveal" style="--d:2">例：<strong>ピースしたら撮って</strong>、写っている物を <strong>説明する</strong> カメラ</p>
-        </div>
-        <div class="dg full">
-            <svg class="wires" width="1920" height="1080" viewBox="0 0 1920 1080">
-                <path class="wire draw" style="--d:4" pathLength="1" d="M520 425 H600"/><path class="head" style="--d:4" d="M610 425 l-14 -8 v16 z"/>
-                <path class="wire on draw" style="--d:5" pathLength="1" d="M1030 425 H1110"/><path class="head on" style="--d:5" d="M1120 425 l-14 -8 v16 z"/>
-                <path class="wire on draw" style="--d:6" pathLength="1" d="M1540 425 H1620"/><path class="head on" style="--d:6" d="M1630 425 l-14 -8 v16 z"/>
-            </svg>
-            <div class="node reveal" style="--d:3; left:100px; top:320px; width:420px; height:210px;"><span class="lx-tag" style="font-size:26px;">ローカル</span><h4 style="margin-top:14px; font-size:36px;">手の検出</h4><p style="font-size:30px;">ピースを見つけて撮る</p></div>
-            <div class="node on reveal" style="--d:4; left:610px; top:320px; width:420px; height:210px;"><span class="lx-tag api" style="font-size:26px;">API</span><h4 style="margin-top:14px; font-size:36px;">LLM に写真を送る</h4><p style="font-size:30px;">写っている物を説明</p></div>
-            <div class="node on reveal" style="--d:5; left:1120px; top:320px; width:420px; height:210px;"><span class="lx-tag api" style="font-size:26px;">API</span><h4 style="margin-top:14px; font-size:36px;">答えの文章</h4><p style="font-size:30px;">「消しゴムが3個」</p></div>
-            <div class="node mid reveal" style="--d:6; left:1630px; top:320px; width:190px; height:210px;"><h4 style="font-size:36px;">画面</h4></div>
-        </div>
-        <p class="reveal" style="--d:7; position:absolute; left:100px; top:600px; font-size:36px; font-weight:900;">API を使う作品で気をつけること</p>
-        <div class="lx-cares reveal" style="--d:7; left:100px; top:670px; width:1720px;">
-            <div class="card"><h4>APIキーは作品に書かない</h4><p>作品を見た人に、自分のキーで使われてしまう</p></div>
-            <div class="card"><h4>写真や声は外に送られる</h4><p>顔・名前・住所は送らない</p></div>
-            <div class="card"><h4>使うたびにお金がかかる</h4><p>ボタンを押したときだけ送る作りにする</p></div>
-        </div>
     </section>
 
     <section class="slide" aria-label="間もなく公開" data-soon>
@@ -2361,7 +2361,7 @@ document.addEventListener('click', (e) => {
 class InlineEditor {
     constructor() {
         this.isActive = false;
-        this.storeKey = 'image-speech-deck:edits:v15';
+        this.storeKey = 'image-speech-deck:edits:v16';
         this.toggle = document.getElementById('editToggle');
         this.hotzone = document.querySelector('.edit-hotzone');
         this.restore();
