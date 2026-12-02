@@ -1239,6 +1239,35 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
 .sx .sx-sumrow { padding: 44px 52px; }
 .sx .sx-sumrow p { font-size: 40px; }
 
+/* ===== LLM と API の回、作品で使うには（lx-） ===== */
+.lx .qrow { position: absolute; left: 100px; display: flex; align-items: center; gap: 30px; }
+.lx .qrow .badge { width: 56px; height: 56px; font-size: 28px; }
+.lx .qrow .tiles { position: static; }
+.lx .qrow .tile { height: 140px; min-width: 140px; font-size: 68px; border-radius: 22px; padding: 0 30px; border-width: 4px; }
+.lx .tile.q .ans { display: none; }
+.lx.ans .tile.q { border-style: solid; background: var(--accent); color: #fff; }
+.lx.ans .tile.q .qm { display: none; }
+.lx.ans .tile.q .ans { display: inline; }
+.lx-tbl th { font-size: 32px; color: var(--ink); }
+.lx-tbl td { padding: 22px 24px; font-size: 34px; }
+.lx-tbl td b { font-size: 34px; }
+.lx-tbl th:nth-child(3), .lx-tbl td:nth-child(3) { background: var(--accent-soft); }
+.lx-tbl tr.on td:nth-child(3) { background: #ffe9c7; }
+.lx .lx-ideas { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.lx .lx-idea { display: flex; flex-direction: column; gap: 12px; min-height: 300px; padding: 30px 34px; border-radius: var(--radius); background: var(--panel); }
+.lx .lx-idea h4 { font-size: 40px; font-weight: 900; line-height: 1.35; }
+.lx .lx-idea p { font-size: 30px; line-height: 1.45; color: var(--muted); }
+.lx .lx-idea .lx-a { margin-top: auto; display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 900; visibility: hidden; }
+.lx.ans .lx-idea .lx-a { visibility: visible; }
+.lx.ans .lx-idea.api { background: var(--accent-soft); }
+.lx-tag { display: inline-block; padding: 4px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 30px; font-weight: 900; }
+.lx-tag.api { background: var(--accent); }
+.lx-cares { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.lx-cares .card { padding: 30px 34px; }
+.lx-cares .card h4 { font-size: 36px; }
+.lx-cares .card p { margin-top: 12px; font-size: 30px; }
+@media print { .lx .lx-idea .lx-a { visibility: visible; } .lx .tile.q .ans { display: inline; } .lx .tile.q .qm { display: none; } }
+
 </style>
 </head>
 <body>
@@ -1749,12 +1778,119 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
             <div class="sx-sumrow on"><span class="badge">3</span><p>見つけたいものに合わせて、<b>どの点を、どう比べるか</b> を決める</p></div>
         </div>
     </section>
-
-    <section class="slide" data-group="3" aria-label="AIで写真を読み取る">
+    <section class="slide sx lx" data-group="3" aria-label="続きの言葉当てクイズ">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">01</span>画像認識のしくみ</span>
-            <h2 class="title reveal" style="--d:1">AIで写真を読み取る</h2>
-            <p class="lead reveal" style="--d:2"><strong>写真</strong> と質問を送ると、<strong>文章で</strong> 答える</p>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">続きの言葉当てクイズ<span class="try">クイズ</span></h2>
+            <p class="lead reveal" style="--d:2">？に入る言葉を、<strong>声に出して</strong> 答えよう</p>
+        </div>
+        <div class="sx-btns reveal" style="--d:3"><button class="sx-btn" data-sx="ans">答えを見る</button></div>
+        <div class="qrow reveal" style="--d:3; top:330px;"><span class="badge">1</span><div class="tiles"><span class="tile">いただき</span><span class="tile q"><span class="qm">？</span><span class="ans">ます</span></span></div></div>
+        <div class="qrow reveal" style="--d:4; top:510px;"><span class="badge">2</span><div class="tiles"><span class="tile">雨が</span><span class="tile">降ったら</span><span class="tile q"><span class="qm">？</span><span class="ans">傘</span></span><span class="tile">を</span><span class="tile">さす</span></div></div>
+        <div class="qrow reveal" style="--d:5; top:690px;"><span class="badge">3</span><div class="tiles"><span class="tile">吾輩は</span><span class="tile q"><span class="qm">？</span><span class="ans">猫</span></span><span class="tile">で</span><span class="tile">ある</span></div></div>
+        <p class="reveal" style="--d:6; position:absolute; left:100px; top:900px; font-size:40px; font-weight:700;">答えたあとで：<span class="mark">なぜ、その言葉だと分かった？</span></p>
+    </section>
+    <section class="slide" data-group="3" aria-label="LLMとは？">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">LLMとは？</h2>
+            <p class="lead reveal" style="--d:2">たくさんの文章を読んで、<strong>言葉の続き</strong> を当てる AI。ChatGPT の中でも動いている</p>
+        </div>
+        <div class="tiles big" style="left:100px; top:340px;">
+            <span class="tile reveal" style="--d:3">東京</span><span class="tile reveal" style="--d:3.2">は</span><span class="tile reveal" style="--d:3.4">日本</span><span class="tile reveal" style="--d:3.6">の</span><span class="tile pred reveal" style="--d:7">首都</span>
+        </div>
+        <span class="reveal" style="--d:4; position:absolute; left:100px; top:515px; font-size:32px; font-weight:900; color:var(--accent-strong);">次の言葉の候補</span>
+        <div class="prob big" style="left:100px; top:570px; width:1000px;">
+            <div class="pr on reveal" style="--d:4.5"><span class="w">首都</span><span class="b"><i style="width:98%; --d:5.5"></i></span><span class="v">98%</span></div>
+            <div class="pr reveal" style="--d:5"><span class="w">りんご</span><span class="b"><i style="width:3%; --d:6"></i></span><span class="v">1%</span></div>
+            <div class="pr reveal" style="--d:5.5"><span class="w">壁</span><span class="b"><i style="width:3%; --d:6.5"></i></span><span class="v">1%</span></div>
+        </div>
+        <span class="reveal" style="--d:6; position:absolute; left:1180px; top:760px; font-size:28px; color:var(--muted);">確率の数字は説明用の例</span>
+        <div class="grid" style="left:1180px; top:340px; width:640px;">
+            <div class="card reveal" style="--d:6; padding:30px 34px;"><div class="row"><span class="badge">1</span><h5 style="font-size:36px;">候補ごとに確率を計算</h5></div><p style="margin-top:10px; font-size:30px;">手がかりは、それまでの言葉</p></div>
+            <div class="card on reveal" style="--d:7; padding:30px 34px;"><div class="row"><span class="badge">2</span><h5 style="font-size:36px;">いちばん高いものを選ぶ</h5></div><p style="margin-top:10px; font-size:40px; font-weight:900; color:var(--ink);">→「首都」</p></div>
+        </div>
+    </section>
+    <section class="slide" data-group="3" aria-label="LLMの文章生成">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">LLMの文章生成</h2>
+            <p class="lead reveal" style="--d:2">当てた言葉を後ろにつなげて、また次を当てる。<strong>くり返して文章を作る</strong></p>
+        </div>
+        <div class="gen" style="left:100px; top:360px;">
+            <div class="gr reveal" style="--d:3"><span class="n" style="font-size:30px;">1回目</span><div class="tiles" style="position:static"><span class="tile">日本</span><span class="tile">の</span><span class="tile">首都</span><span class="tile">は</span></div><span class="ar">→</span><span class="tiles" style="position:static"><span class="tile pred" style="--t:1.0s">東京</span></span></div>
+            <div class="gr reveal" style="--d:8"><span class="n" style="font-size:30px;">2回目</span><div class="tiles" style="position:static"><span class="tile">日本</span><span class="tile">の</span><span class="tile">首都</span><span class="tile">は</span><span class="tile new" style="--t:1.5s">東京</span></div><span class="ar">→</span><span class="tiles" style="position:static"><span class="tile pred" style="--t:2.5s">です</span></span></div>
+            <div class="gr reveal" style="--d:19"><span class="n" style="font-size:30px;">3回目</span><div class="tiles" style="position:static"><span class="tile">日本</span><span class="tile">の</span><span class="tile">首都</span><span class="tile">は</span><span class="tile">東京</span><span class="tile new" style="--t:3.0s">です</span></div><span class="ar">→</span><span class="tiles" style="position:static"><span class="tile pred" style="--t:4.0s">。</span></span></div>
+        </div>
+        <div class="card on reveal" style="--d:3; position:absolute; left:1340px; top:380px; width:480px; height:380px; display:flex; flex-direction:column; justify-content:center; padding:34px 40px;">
+            <span class="k" style="font-size:28px;">質問</span>
+            <p style="margin-top:4px; font-size:38px; color:var(--ink);">日本の首都は？</p>
+            <span class="k" style="margin-top:30px; font-size:28px;">できあがった答え</span>
+            <p class="reveal" style="--d:42; margin-top:4px; font-size:60px; font-weight:900; color:var(--ink);">東京です。</p>
+        </div>
+    </section>
+    <section class="slide" data-group="3" aria-label="APIとは？">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">APIとは？</h2>
+            <p class="lead reveal" style="--d:2">API ＝ プログラムから、インターネットの先の AI を使うための <strong>窓口</strong></p>
+        </div>
+        <div class="dg full">
+            <svg class="wires" width="1920" height="1080" viewBox="0 0 1920 1080">
+                <path class="wire draw" style="--d:4" pathLength="1" d="M400 440 H610"/><path class="head" style="--d:4" d="M620 440 l-14 -8 v16 z"/>
+                <path class="wire draw" style="--d:5" pathLength="1" d="M1060 440 H1250"/><path class="head" style="--d:5" d="M1260 440 l-14 -8 v16 z"/>
+                <path class="wire on draw" style="--d:7" pathLength="1" d="M1540 530 V700 H250 V540"/><path class="head on" style="--d:7" d="M250 530 l-8 14 h16 z"/>
+                <circle class="pulse ink" style="--d:4" r="9"><animateMotion dur="2.4s" repeatCount="indefinite" path="M400 440 H1255"/></circle>
+                <circle class="pulse" style="--d:7" r="9"><animateMotion dur="3s" begin="1.2s" repeatCount="indefinite" path="M1540 530 V700 H250 V535"/></circle>
+            </svg>
+            <span class="reveal" style="--d:4; position:absolute; left:420px; top:370px; font-size:30px; font-weight:900;">指示・質問</span>
+            <div class="node mid reveal" style="--d:3; left:100px; top:350px; width:300px; height:180px;"><h4 style="font-size:40px;">体験ページ</h4></div>
+            <div class="node mid reveal" style="--d:4; left:620px; top:350px; width:440px; height:180px; background:#fff; border:3px solid var(--ink);"><h4 style="font-size:38px;">中継のサーバ</h4><p style="font-size:30px; color:var(--ink); margin-top:6px;">🔑 APIキー</p></div>
+            <div class="node mid ink reveal" style="--d:5; left:1260px; top:350px; width:560px; height:180px;"><div class="lrow"><svg class="logo white" style="width:60px; height:60px;"><use href="#lg-openai"/></svg><h4 style="font-size:40px;">OpenAI の LLM</h4></div></div>
+            <span class="chip reveal" style="--d:7; position:absolute; left:760px; top:676px; font-size:32px; background:var(--hl); border-color:var(--ink);">答えの文章</span>
+        </div>
+        <div class="warn reveal" style="--d:8; left:100px; top:820px; width:1720px;"><span class="ic">!</span><span><b>APIキー</b> ＝ API を使うための合鍵。体験ページには入れず、中継のサーバだけが持つ</span></div>
+    </section>
+    <section class="slide sx" data-group="3" aria-label="LLMと話そう">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">LLMと話そう<span class="try">やってみよう</span></h2>
+            <p class="lead reveal" style="--d:2"><strong>体験3</strong> で試す</p>
+        </div>
+        <div class="reveal" style="--d:3; position:absolute; left:100px; top:320px; width:940px;">
+            <div class="sx-step"><span class="badge">1</span><p><b>指示</b> を選ぶ（ふつう・関西弁・ひとことで など）</p></div>
+            <div class="sx-step"><span class="badge">2</span><p>質問を送る。答えが <b>少しずつ</b> 届くようすを見る</p></div>
+            <div class="sx-step"><span class="badge">3</span><p>指示だけ変えて、<b>同じ質問</b> を送る</p></div>
+        </div>
+        <div class="card hl reveal" style="--d:4; position:absolute; left:1100px; top:320px; width:720px; padding:34px 40px;">
+            <h4 style="font-size:36px; line-height:1.4;">指示を変えると、答えはどう変わる？　先に予想しよう</h4>
+            <div class="sx-picks big" style="flex-direction:column; align-items:flex-start;"><span class="sx-pick">言葉づかいだけ変わる</span><span class="sx-pick">中身も変わる</span><span class="sx-pick">変わらない</span></div>
+        </div>
+        <div class="warn reveal" style="--d:5; left:1100px; top:800px; width:720px;"><span class="ic">!</span><span>書いた文は OpenAI に送られる。<b>名前・住所</b> は書かない</span></div>
+    </section>
+    <section class="slide s-demo" data-group="3" aria-label="体験3 LLMと話す">
+        <div class="content">
+            <h2 class="title reveal" style="--d:0"><span class="tag">体験3</span>LLMと話す</h2>
+        </div>
+        <div class="demo-frame" data-src="3_chat.html" data-title="体験3 LLMと話す">このスライドを開くと、ここで体験3が動きます</div>
+    </section>
+    <section class="slide sx" data-group="3" aria-label="LLMで分かったこと">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">LLMで分かったこと</h2>
+        </div>
+        <div class="sx-sum reveal" style="--d:3; left:100px; top:300px; width:1720px;">
+            <div class="sx-sumrow"><span class="badge">1</span><p>LLM は、次の言葉を当てて <b>つなげて</b>、文章を作る</p></div>
+            <div class="sx-sumrow"><span class="badge">2</span><p><b>指示</b> を変えると、同じ質問でも答え方が変わる</p></div>
+            <div class="sx-sumrow on"><span class="badge">3</span><p>API で <b>インターネットの先の LLM</b> に送り、答えを返してもらう</p></div>
+        </div>
+    </section>
+
+    <section class="slide" data-group="4" aria-label="LLMで写真を読み取る">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">LLMで写真を読み取る</h2>
+            <p class="lead reveal" style="--d:2">LLM に <strong>写真</strong> も送ると、<strong>文章で</strong> 答える</p>
         </div>
         <div class="dg full">
             <svg class="wires" width="1920" height="1080" viewBox="0 0 1920 1080">
@@ -1780,11 +1916,11 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         </div>
     </section>
 
-    <section class="slide" data-group="3" aria-label="AIで読み取ろう">
+    <section class="slide" data-group="4" aria-label="LLMで読み取ろう">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">01</span>画像認識のしくみ</span>
-            <h2 class="title reveal" style="--d:1">AIで読み取ろう<span class="try">やってみよう</span></h2>
-            <p class="lead reveal" style="--d:2"><strong>体験3</strong> で試す</p>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>LLMとAPI</span>
+            <h2 class="title reveal" style="--d:1">LLMで読み取ろう<span class="try">やってみよう</span></h2>
+            <p class="lead reveal" style="--d:2"><strong>体験4</strong> で試す</p>
         </div>
         <div class="steps4" style="left:100px; top:320px; width:940px; gap:18px;">
             <div class="st reveal" style="--d:3; padding:18px 40px;"><span class="badge">1</span><div><h5 style="font-size:40px;">撮って質問する</h5><p style="font-size:30px;">質問は選ぶか、自分で書く</p></div></div>
@@ -1798,16 +1934,16 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         <div class="warn reveal" style="--d:6; left:1100px; top:750px; width:720px;"><span class="ic">!</span><span>写真は OpenAI に送られる。<b>顔・名前</b> は写さない</span></div>
     </section>
 
-    <section class="slide s-demo" data-group="3" aria-label="体験3 AIで写真を読み取る">
+    <section class="slide s-demo" data-group="4" aria-label="体験4 LLMで写真を読み取る">
         <div class="content">
-            <h2 class="title reveal" style="--d:0"><span class="tag">体験3</span>AIで写真を読み取る</h2>
+            <h2 class="title reveal" style="--d:0"><span class="tag">体験4</span>LLMで写真を読み取る</h2>
         </div>
-        <div class="demo-frame" data-src="3_read_image.html" data-title="体験3 AIで写真を読み取る">このスライドを開くと、ここで体験3が動きます</div>
+        <div class="demo-frame" data-src="4_read_image.html" data-title="体験4 LLMで写真を読み取る">このスライドを開くと、ここで体験4が動きます</div>
     </section>
 
-    <section class="slide" data-group="4" aria-label="音の波形とサンプリング">
+    <section class="slide" data-group="5" aria-label="音の波形とサンプリング">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">音の波形とサンプリング</h2>
             <p class="lead reveal" style="--d:2">1秒に何回測るか＝<strong>サンプリングレート</strong>。回数が少ないと、<strong>高い音</strong> が記録できない</p>
         </div>
@@ -1821,9 +1957,9 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         <p class="reveal" style="--d:6; position:absolute; left:640px; top:920px; font-size:30px; color:var(--muted);"><span style="display:inline-block; width:46px; height:8px; background:#cfcfca; vertical-align:middle;"></span> 本当の波　<span style="display:inline-block; width:18px; height:18px; border-radius:50%; background:var(--accent); vertical-align:middle;"></span> 測った点（0.004秒ぶん）</p>
     </section>
 
-    <section class="slide" data-group="4" aria-label="スペクトログラム">
+    <section class="slide" data-group="5" aria-label="スペクトログラム">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">スペクトログラム</h2>
             <p class="lead reveal" style="--d:2">音を <strong>画像</strong> にしたもの。横＝時間、たて＝高さ、濃さ＝強さ</p>
         </div>
@@ -1834,11 +1970,11 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         <p class="reveal" style="--d:6; position:absolute; left:240px; top:950px; font-size:30px; color:var(--muted);">母音ごとに <b style="color:var(--ink);">濃い横じまの位置</b> が違う</p>
     </section>
 
-    <section class="slide" data-group="4" aria-label="音を見てみよう">
+    <section class="slide" data-group="5" aria-label="音を見てみよう">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">音を見てみよう<span class="try">やってみよう</span></h2>
-            <p class="lead reveal" style="--d:2"><strong>体験4</strong> で試す</p>
+            <p class="lead reveal" style="--d:2"><strong>体験5</strong> で試す</p>
         </div>
         <div class="steps4" style="left:100px; top:330px; width:1720px; gap:24px; grid-template-columns:1fr 1fr;">
             <div class="st reveal" style="--d:3; padding:34px 36px;"><span class="badge">1</span><div><h5 style="font-size:40px;">「あ・い・う・え・お」と言う</h5><p style="font-size:30px;">横じまの位置を見比べる</p></div></div>
@@ -1848,16 +1984,16 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         <div class="warn reveal" style="--d:7; left:100px; top:800px; width:1720px;"><span class="ic">!</span><span>一度に声を出すと混ざる。<b>となりと交代で</b></span></div>
     </section>
 
-    <section class="slide s-demo" data-group="4" aria-label="体験4 音の波形とスペクトログラム">
+    <section class="slide s-demo" data-group="5" aria-label="体験5 音の波形とスペクトログラム">
         <div class="content">
-            <h2 class="title reveal" style="--d:0"><span class="tag">体験4</span>音の波形とスペクトログラム</h2>
+            <h2 class="title reveal" style="--d:0"><span class="tag">体験5</span>音の波形とスペクトログラム</h2>
         </div>
-        <div class="demo-frame" data-src="4_sound_waveform.html" data-title="体験4 音の波形とスペクトログラム">このスライドを開くと、ここで体験4が動きます</div>
+        <div class="demo-frame" data-src="5_sound_waveform.html" data-title="体験5 音の波形とスペクトログラム">このスライドを開くと、ここで体験5が動きます</div>
     </section>
 
-    <section class="slide" data-group="5" aria-label="声を文字にするAI">
+    <section class="slide" data-group="6" aria-label="声を文字にするAI">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">声を文字にするAI</h2>
             <p class="lead reveal" style="--d:2">録音を送ると、<strong>文字</strong> になる。<strong>ヒント</strong> も足せる</p>
         </div>
@@ -1884,11 +2020,11 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         </div>
     </section>
 
-    <section class="slide" data-group="5" aria-label="文字起こしの実験">
+    <section class="slide" data-group="6" aria-label="文字起こしの実験">
         <div class="content">
-            <span class="eyebrow reveal" style="--d:0"><span class="num">02</span>音声認識のしくみ</span>
+            <span class="eyebrow reveal" style="--d:0"><span class="num">03</span>音声認識のしくみ</span>
             <h2 class="title reveal" style="--d:1">文字起こしの実験<span class="try">やってみよう</span></h2>
-            <p class="lead reveal" style="--d:2"><strong>体験5</strong>：<strong>変える条件は1つずつ</strong></p>
+            <p class="lead reveal" style="--d:2"><strong>体験6</strong>：<strong>変える条件は1つずつ</strong></p>
         </div>
         <div class="grid" style="left:100px; top:320px; width:1720px; grid-template-columns: 1fr 1fr; gap:36px;">
             <div class="card reveal" style="--d:3; padding:30px 38px;">
@@ -1914,11 +2050,69 @@ p code, li code, h4 code, h5 code, span code { padding: 0 6px; border-radius: 6p
         </div>
     </section>
 
-    <section class="slide s-demo" data-group="5" aria-label="体験5 文字起こしの実験">
+    <section class="slide s-demo" data-group="6" aria-label="体験6 文字起こしの実験">
         <div class="content">
-            <h2 class="title reveal" style="--d:0"><span class="tag">体験5</span>文字起こしの実験</h2>
+            <h2 class="title reveal" style="--d:0"><span class="tag">体験6</span>文字起こしの実験</h2>
         </div>
-        <div class="demo-frame" data-src="5_transcription.html" data-title="体験5 文字起こしの実験">このスライドを開くと、ここで体験5が動きます</div>
+        <div class="demo-frame" data-src="6_transcription.html" data-title="体験6 文字起こしの実験">このスライドを開くと、ここで体験6が動きます</div>
+    </section>
+    <section class="slide" data-group="6" aria-label="ローカルとAPIの違い">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>作品で使うには</span>
+            <h2 class="title reveal" style="--d:1">ローカルとAPIの違い</h2>
+            <p class="lead reveal" style="--d:2"><strong>ローカル</strong> ＝ パソコンの中だけで動く。<strong>API</strong> ＝ ネットの先の AI に送って答えをもらう</p>
+        </div>
+        <table class="tbl lx-tbl reveal" style="--d:3; left:100px; top:320px; width:1720px;">
+            <thead><tr><th style="width:300px;"></th><th>ローカル（体験0・1・2・5）</th><th>API（体験3・4・6）</th></tr></thead>
+            <tbody>
+                <tr><td><b>どこで動く</b></td><td>自分のパソコンの中</td><td>インターネットの先のサーバ</td></tr>
+                <tr><td><b>インターネット</b></td><td>なくても動く</td><td>いる</td></tr>
+                <tr><td><b>速さ</b></td><td>1秒に何十回も</td><td>1回に数秒</td></tr>
+                <tr><td><b>写真や声</b></td><td>外に出ない</td><td>OpenAI に送る</td></tr>
+                <tr><td><b>お金</b></td><td>かからない</td><td>使うたびにかかる</td></tr>
+                <tr class="on"><td><b>得意なこと</b></td><td>決まったことを、速く何度も</td><td>自由な質問に答える・文章を作る</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="slide sx lx" data-group="6" aria-label="どっちで作る？">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>作品で使うには</span>
+            <h2 class="title reveal" style="--d:1">どっちで作る？<span class="try">クイズ</span></h2>
+            <p class="lead reveal" style="--d:2">作品のアイデアごとに、<strong>ローカル</strong> か <strong>API</strong> かを予想しよう</p>
+        </div>
+        <div class="sx-btns reveal" style="--d:3"><button class="sx-btn" data-sx="ans">答えを見る</button></div>
+        <div class="lx-ideas reveal" style="--d:3; left:100px; top:320px; width:1720px;">
+            <div class="lx-idea"><h4>じゃんけんゲーム</h4><p>カメラに出した手で勝ち負け</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験2</div></div>
+            <div class="lx-idea api"><h4>冷蔵庫の写真から料理</h4><p>写っている食材で作れる料理を出す</p><div class="lx-a"><span class="lx-tag api">API</span>体験4</div></div>
+            <div class="lx-idea"><h4>拍手でライトがつく</h4><p>大きな音がしたら画面が光る</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験5</div></div>
+            <div class="lx-idea api"><h4>英語の音読チェック</h4><p>読んだ声を文字にして、教科書とくらべる</p><div class="lx-a"><span class="lx-tag api">API</span>体験6</div></div>
+            <div class="lx-idea"><h4>スクワットを数える</h4><p>体の点の高さで回数を数える</p><div class="lx-a"><span class="lx-tag">ローカル</span>体験2</div></div>
+            <div class="lx-idea api"><h4>悩みを聞く話し相手</h4><p>どんな話にも、自分の言葉で答える</p><div class="lx-a"><span class="lx-tag api">API</span>体験3</div></div>
+        </div>
+    </section>
+    <section class="slide sx" data-group="6" aria-label="作品で使うには">
+        <div class="content">
+            <span class="eyebrow reveal" style="--d:0"><span class="num">04</span>作品で使うには</span>
+            <h2 class="title reveal" style="--d:1">作品で使うには</h2>
+            <p class="lead reveal" style="--d:2">例：<strong>ピースしたら撮って</strong>、写っている物を <strong>説明する</strong> カメラ</p>
+        </div>
+        <div class="dg full">
+            <svg class="wires" width="1920" height="1080" viewBox="0 0 1920 1080">
+                <path class="wire draw" style="--d:4" pathLength="1" d="M520 425 H600"/><path class="head" style="--d:4" d="M610 425 l-14 -8 v16 z"/>
+                <path class="wire on draw" style="--d:5" pathLength="1" d="M1030 425 H1110"/><path class="head on" style="--d:5" d="M1120 425 l-14 -8 v16 z"/>
+                <path class="wire on draw" style="--d:6" pathLength="1" d="M1540 425 H1620"/><path class="head on" style="--d:6" d="M1630 425 l-14 -8 v16 z"/>
+            </svg>
+            <div class="node reveal" style="--d:3; left:100px; top:320px; width:420px; height:210px;"><span class="lx-tag" style="font-size:26px;">ローカル</span><h4 style="margin-top:14px; font-size:36px;">手の検出</h4><p style="font-size:30px;">ピースを見つけて撮る</p></div>
+            <div class="node on reveal" style="--d:4; left:610px; top:320px; width:420px; height:210px;"><span class="lx-tag api" style="font-size:26px;">API</span><h4 style="margin-top:14px; font-size:36px;">LLM に写真を送る</h4><p style="font-size:30px;">写っている物を説明</p></div>
+            <div class="node on reveal" style="--d:5; left:1120px; top:320px; width:420px; height:210px;"><span class="lx-tag api" style="font-size:26px;">API</span><h4 style="margin-top:14px; font-size:36px;">答えの文章</h4><p style="font-size:30px;">「消しゴムが3個」</p></div>
+            <div class="node mid reveal" style="--d:6; left:1630px; top:320px; width:190px; height:210px;"><h4 style="font-size:36px;">画面</h4></div>
+        </div>
+        <p class="reveal" style="--d:7; position:absolute; left:100px; top:600px; font-size:36px; font-weight:900;">API を使う作品で気をつけること</p>
+        <div class="lx-cares reveal" style="--d:7; left:100px; top:670px; width:1720px;">
+            <div class="card"><h4>APIキーは作品に書かない</h4><p>作品を見た人に、自分のキーで使われてしまう</p></div>
+            <div class="card"><h4>写真や声は外に送られる</h4><p>顔・名前・住所は送らない</p></div>
+            <div class="card"><h4>使うたびにお金がかかる</h4><p>ボタンを押したときだけ送る作りにする</p></div>
+        </div>
     </section>
 
     <section class="slide" aria-label="間もなく公開" data-soon>
@@ -2167,7 +2361,7 @@ document.addEventListener('click', (e) => {
 class InlineEditor {
     constructor() {
         this.isActive = false;
-        this.storeKey = 'image-speech-deck:edits:v14';
+        this.storeKey = 'image-speech-deck:edits:v15';
         this.toggle = document.getElementById('editToggle');
         this.hotzone = document.querySelector('.edit-hotzone');
         this.restore();
@@ -2267,7 +2461,7 @@ class InlineEditor {
             const st = d.createElement('style');
             st.textContent = 'body > header { display: none !important; }';
             d.head.appendChild(st);
-            // 体験ページが枠より縦に長いとき（体験5 など）は、縮めて枠に収める
+            // 体験ページが枠より縦に長いとき（体験6 など）は、縮めて枠に収める
             const fit = () => {
                 const need = d.documentElement.scrollHeight, have = f.clientHeight;
                 if (need <= have + 2) return;

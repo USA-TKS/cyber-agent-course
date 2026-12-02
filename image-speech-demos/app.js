@@ -1,4 +1,4 @@
-// 体験ページ 3・5 の共通の道具（中継のサーバへの頼み方・エラーの見立て・写真と声の下ごしらえ・カメラ・録音）
+// 体験ページ 3・4・6 の共通の道具（中継のサーバへの頼み方・エラーの見立て・写真と声の下ごしらえ・カメラ・録音）
 // 写真を縮める・声を整える・模様の図を描くのは、このブラウザの中でする。OpenAI へは中継のサーバ（worker/）を通して頼む。
 // APIキーは中継のサーバの中にだけあり、このページには来ない。管理者が管理用のページで Password を入れたときだけ、それを一緒に送る
 const $ = (id) => document.getElementById(id);
@@ -49,7 +49,7 @@ function explain(status, body) {
     return out(`思わぬエラー（${status}）`, '', '「くわしく」を管理者に見せる');
 }
 
-// ---------- 管理者の Password（管理用のページで入れる。このタブを閉じるまで覚え、体験 3・5 でも使う） ----------
+// ---------- 管理者の Password（管理用のページで入れる。このタブを閉じるまで覚え、体験 3・4・6 でも使う） ----------
 const PASS_KEY = 'image-speech-demos:admin-password';
 let passMem = '';
 function password() { try { return sessionStorage.getItem(PASS_KEY) || ''; } catch (e) { return passMem; } }
@@ -322,6 +322,22 @@ const TASKS = {
         yield { type: 'done', text, data, ms: elapsed(t), first_ms: first,
                 input_tokens: u.input_tokens, cached_tokens: cached, output_tokens: u.output_tokens, reasoning_tokens: reasoning,
                 response: { model: resp.model, status: resp.status, output_text: text, usage: u } };
+    },
+
+    // 文字で LLM と話す（体験3）。指示（instructions）と質問を送り、答えを届いた分ずつ受け取る
+    async *chat(d) {
+        const request = { model: MODEL_TEXT, reasoning: { effort: 'low' },
+            instructions: String(d.instructions || '').slice(0, 500), input: String(d.question || '').slice(0, 1000) };
+        yield { type: 'sent', request };
+        let text = '', resp = null;
+        for await (const ev of sse(await call('responses', { json: { ...request, stream: true } }))) {
+            if (ev.type === 'response.output_text.delta') {
+                text += ev.delta;
+                yield { type: 'delta', text: ev.delta };
+            } else if (ev.type === 'response.completed') resp = ev.response;
+        }
+        if (!resp) throw new AppError({ code: null, title: 'OpenAI からの答えが途中で切れました', cause: 'ネットワークの一時的な不調', fix: '少し待って、もう一度押す' });
+        yield { type: 'done', text };
     },
 
     // 録音した声を、AIに送る形（WAV・1秒に 16,000 回・1チャンネル）にする

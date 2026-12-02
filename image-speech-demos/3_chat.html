@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLMと話す</title>
+<script src="publish.js" data-demo="3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+main { grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr) minmax(460px, 1.6fr); }
+#answers .card .hd .who { color: var(--muted); font-size: 15px; font-weight: 700; }
+#answers .count { margin-top: 8px; font-size: 15px; color: var(--muted); }
+#answers .count b { font-family: var(--mono); color: var(--accent-strong); }
+details.sent { margin-top: 14px; }
+details.sent summary { cursor: pointer; font-weight: 900; }
+details.sent pre { margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: var(--panel); font-family: var(--mono); font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; max-height: 220px; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+    <span class="tag api">体験3</span>
+    <h1>LLMと話す</h1>
+    <span class="note">書いた文は OpenAI に送られます。名前・住所は書かない</span>
+    <a class="back" href="./">← 戻る</a>
+</header>
+<main>
+    <section class="panel">
+        <h2><span class="n">1</span>指示を選ぶ</h2>
+        <div class="chips" id="sysPresets">
+            <button data-v="中学生にわかる言葉で、3文以内で答えてください。" class="on">ふつう</button>
+            <button data-v="関西弁で、3文以内で答えてください。">関西弁</button>
+            <button data-v="小学1年生にもわかるように、やさしい言葉で、3文以内で答えてください。">小学1年生に</button>
+            <button data-v="20文字以内のひとことで答えてください。">ひとことで</button>
+        </div>
+        <label class="lb" for="sys">指示<small>自分で書きかえてもよい</small></label>
+        <textarea id="sys">中学生にわかる言葉で、3文以内で答えてください。</textarea>
+    </section>
+
+    <section class="panel">
+        <h2><span class="n">2</span>質問する</h2>
+        <div class="chips" id="qPresets">
+            <button>空はどうして青いの？</button>
+            <button>勉強が続くコツは？</button>
+            <button>AIってなに？</button>
+            <button>しりとりをしよう。りんご</button>
+        </div>
+        <label class="lb" for="q">質問<small>自分で書きかえてもよい</small></label>
+        <textarea id="q">空はどうして青いの？</textarea>
+        <div class="btns" style="margin-top:18px;">
+            <button id="btnAsk" class="primary big">送る</button>
+        </div>
+        <p class="status" id="askStatus">指示と質問を選んで「送る」</p>
+    </section>
+
+    <section class="panel white">
+        <h2><span class="n ink">3</span>LLMの答え</h2>
+        <div id="answers"><div class="answer wait">ここに答えが出ます</div></div>
+        <details class="sent"><summary>送った中身を見る</summary><pre id="sent">まだ送っていません</pre></details>
+    </section>
+</main>
+<script src="app.js"></script>
+<script>
+// 指示の例を押すと、指示の欄に入る（書きかえたら、どの例でもなくなる）
+const sysBtns = [...$('sysPresets').children];
+sysBtns.forEach((b) => (b.onclick = () => { $('sys').value = b.dataset.v; sysBtns.forEach((x) => x.classList.toggle('on', x === b)); }));
+$('sys').addEventListener('input', () => sysBtns.forEach((x) => x.classList.toggle('on', x.dataset.v === $('sys').value)));
+[...$('qPresets').children].forEach((b) => (b.onclick = () => { $('q').value = b.textContent; }));
+
+// 指示と質問を送り、答えを届いた分ずつ色を変えて並べる。前の答えは下に残して、くらべられるようにする
+$('btnAsk').onclick = async () => {
+    const q = $('q').value.trim(), sys = $('sys').value.trim();
+    if (!q) return;
+    const on = sysBtns.find((x) => x.classList.contains('on'));
+    $('btnAsk').disabled = true;
+    const wait = $('answers').querySelector('.answer.wait');
+    if (wait) wait.remove();
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = '<div class="hd"><span class="pill on"></span><span class="who"></span></div><div class="answer thinking"></div><p class="count"></p>';
+    el.querySelector('.pill').textContent = on ? on.textContent : '自分で書いた指示';
+    el.querySelector('.who').textContent = q;
+    $('answers').prepend(el);
+    [...$('answers').children].slice(4).forEach((x) => x.remove());
+    const ans = el.querySelector('.answer');
+    let pieces = 0;
+    $('askStatus').className = 'status'; $('askStatus').innerHTML = '<span class="thinking">OpenAI に送っています</span>';
+    try {
+        await apiStream('chat', { instructions: sys, question: q }, (ev) => {
+            if (ev.type === 'sent') {
+                $('sent').textContent = JSON.stringify(ev.request, null, 2);
+            } else if (ev.type === 'delta') {
+                ans.classList.remove('thinking');
+                const s = document.createElement('span');
+                s.className = 'pc';
+                s.textContent = ev.text;
+                ans.appendChild(s);
+                pieces += 1;
+            } else if (ev.type === 'done') {
+                ans.classList.remove('thinking');
+                if (!ans.textContent) ans.textContent = ev.text;
+                el.querySelector('.count').innerHTML = `答えは <b>${pieces}</b> 回に分けて届いた（色の切れ目が1回分）`;
+            }
+        });
+        $('askStatus').textContent = '指示を変えて、同じ質問を送ってみよう';
+    } catch (e) {
+        el.remove();
+        if (!$('answers').children.length) $('answers').innerHTML = '<div class="answer wait">ここに答えが出ます</div>';
+        showError($('askStatus'), e);
+    }
+    $('btnAsk').disabled = false;
+};
+</script>
+</body>
+</html>
